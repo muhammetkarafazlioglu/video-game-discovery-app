@@ -14,6 +14,7 @@ export interface GameQuery {
   genre: Genre | null;
   platform: Platform | null;
   gameQuery: string;
+  sortOrder: string;
 }
 
 function App() {
@@ -51,7 +52,12 @@ function App() {
               setGameQuery((prev) => ({ ...gameQuery, platform }))
             }
           />
-          <SortSelector />
+          <SortSelector
+            sortOrder={gameQuery.sortOrder}
+            onSelectSortOrder={(sortOrder) =>
+              setGameQuery((prev) => ({ ...gameQuery, sortOrder }))
+            }
+          />
         </HStack>
         <GameGrid gameQuery={gameQuery} />
       </GridItem>
